@@ -1,0 +1,35 @@
+name: Build H2H Combatant
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        loader: [forge, fabric]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip mod files
+        run: unzip -o h2hcombatant.zip
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.8'
+
+      - name: Build jar
+        run: gradle -p ${{ matrix.loader }} build --no-daemon --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h2hcombatant-${{ matrix.loader }}
+          path: ${{ matrix.loader }}/build/libs/*.jar
