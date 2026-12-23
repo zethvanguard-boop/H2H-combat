@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Unzip mod files
-        run: unzip -o h2hcombatant_1.zip
+        run: unzip -o 'h2hcombatant*.zip'
 
       - uses: actions/setup-java@v4
         with:
